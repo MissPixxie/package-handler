@@ -1,32 +1,33 @@
-import { NativeTabs } from 'expo-router/native-tabs';
-import { useColorScheme } from 'react-native';
-
-import { Colors } from '@/constants/theme';
+import { NativeTabs } from "expo-router/native-tabs";
 
 export default function AppTabs() {
-  const scheme = useColorScheme();
-  const colors = Colors[scheme === 'dark' ? 'dark' : 'light'];
+	return (
+		<NativeTabs
+			backgroundColor="rgba(28,29,32,0.82)"
+			blurEffect="systemMaterialDark"
+			indicatorColor="rgba(245,181,68,0.22)"
+			tintColor="#F5B544"
+			disableIndicator={false}
+			labelStyle={{
+				default: { color: "#92949B" },
+				selected: { color: "#F5B544" },
+			}}
+		>
+			<NativeTabs.Trigger name="index">
+				<NativeTabs.Trigger.Label>Ta emot</NativeTabs.Trigger.Label>
+				<NativeTabs.Trigger.Icon
+					src={require("@/assets/images/tabIcons/home.png")}
+					renderingMode="template"
+				/>
+			</NativeTabs.Trigger>
 
-  return (
-    <NativeTabs
-      backgroundColor={colors.background}
-      indicatorColor={colors.backgroundElement}
-      labelStyle={{ selected: { color: colors.text } }}>
-      <NativeTabs.Trigger name="index">
-        <NativeTabs.Trigger.Label>Home</NativeTabs.Trigger.Label>
-        <NativeTabs.Trigger.Icon
-          src={require('@/assets/images/tabIcons/home.png')}
-          renderingMode="template"
-        />
-      </NativeTabs.Trigger>
-
-      <NativeTabs.Trigger name="explore">
-        <NativeTabs.Trigger.Label>Explore</NativeTabs.Trigger.Label>
-        <NativeTabs.Trigger.Icon
-          src={require('@/assets/images/tabIcons/explore.png')}
-          renderingMode="template"
-        />
-      </NativeTabs.Trigger>
-    </NativeTabs>
-  );
+			<NativeTabs.Trigger name="dispatch">
+				<NativeTabs.Trigger.Label>Lämna ut</NativeTabs.Trigger.Label>
+				<NativeTabs.Trigger.Icon
+					src={require("@/assets/images/tabIcons/explore.png")}
+					renderingMode="template"
+				/>
+			</NativeTabs.Trigger>
+		</NativeTabs>
+	);
 }

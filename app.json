@@ -17,7 +17,8 @@
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "package": "com.misspixxie.packagehandler"
     },
     "web": {
       "output": "server",
@@ -25,6 +26,15 @@
     },
     "plugins": [
       "expo-router",
+        [
+    "@karus-systems/react-native-zebra-datawedge",
+    {
+      "profileName": "DogmanPaket",
+      "scanAction": "com.dogman.paket.SCAN",
+      "decoders": ["code128", "qrcode", "ean13"],
+      "keystrokeOutput": false
+    }
+  ],
       [
         "expo-splash-screen",
         {
